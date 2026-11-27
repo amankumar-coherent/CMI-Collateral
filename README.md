@@ -32,6 +32,13 @@ This project fact-checks every dated event in the CMI market-report collaterals:
 ## Quick start
 
 ```bat
+rem 0. one-time setup (Coherent-Quadrant is not needed)
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+.venv\Scripts\python.exe -m patchright install chromium
+copy .env.example .env
+rem    then fill in .env
+
 rem 1. load the source tables into PostgreSQL database "collaterals" (see docs/PIPELINE.md section 2)
 rem 2. export them and build the pipeline input
 psql -d collaterals -f runall\all.sql
@@ -49,7 +56,7 @@ python runall\changes_pdf.py runall\corrected_sql\changes.md runall\corrected_sq
 
 [docs/PIPELINE.md](docs/PIPELINE.md) is the full guide. It covers how events are found, how the Google AI Mode searches are made and batched, the verdict rules, VPN handling, stop and resume, the corrected-database build and verification, and the problems hit along the way with their fixes.
 
-[docs/GOOGLE_AI_MODE_SETUP.md](docs/GOOGLE_AI_MODE_SETUP.md) explains how Google AI Mode is used, where its settings come from (this repo's `.env`, then Coherent-Quadrant's), and the CAPTCHA solver extension in `extensions/captcha-raptor/`. Copy [.env.example](.env.example) to `.env` to configure a PC.
+[docs/GOOGLE_AI_MODE_SETUP.md](docs/GOOGLE_AI_MODE_SETUP.md) explains how Google AI Mode is used through the bundled client `runall/google_ai_mode.py`, where its settings come from (this repo's `.env`, then Coherent-Quadrant's if present), and the CAPTCHA solver extension in `extensions/captcha-raptor/`. Copy [.env.example](.env.example) to `.env` to configure a PC.
 
 [vpn/README.md](vpn/README.md) covers the Proton VPN guard that switches servers when Google blocks the browsers, including the low-load server choice.
 

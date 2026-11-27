@@ -57,8 +57,14 @@ def _dotenv(path: Path, keys: str) -> None:
 
 
 # this repo's own .env first (see .env.example); it is never committed
-_dotenv(HERE.parent / ".env", r"CQ_ROOT|VPN_DIR|GOOGLE_AI_MODE_\w+")
+_dotenv(HERE.parent / ".env", r"CQ_ROOT|AI_MODE_DATA|VPN_DIR|GOOGLE_AI_MODE_\w+")
 CQ_ROOT = Path(os.getenv("CQ_ROOT", r"C:\Users\aman.kumar\Coherent-Quadrant"))
+# The Google AI Mode client is runall/google_ai_mode.py (a copy of Coherent-Quadrant's), so Coherent-Quadrant
+# is optional. Browser profiles (Google cookies) live in AI_MODE_DATA: Coherent-Quadrant\data when it exists
+# (the profiles used so far), else this repo's data\ folder.
+AI_MODE_DATA = Path(os.getenv("AI_MODE_DATA") or (CQ_ROOT / "data" if (CQ_ROOT / "data").is_dir()
+                                                  else HERE.parent / "data"))
+CONFIG = HERE.parent / "config" if (HERE.parent / "config").is_dir() else CQ_ROOT / "config"
 WORK = HERE / "factcheck"
 CORRECTED = HERE / "corrected"
 BATCH = 5
@@ -364,11 +370,10 @@ def batches(r: dict, claims: list[dict]) -> list[list[dict]]:
 
 def worker(args) -> int:
     _load_cq_env()
-    os.environ["GOOGLE_AI_MODE_PROFILE_DIR"] = str(CQ_ROOT / "data" / f"ai_mode_batch_{args.slot:02d}")
+    os.environ["GOOGLE_AI_MODE_PROFILE_DIR"] = str(AI_MODE_DATA / f"ai_mode_batch_{args.slot:02d}")
     os.environ["GOOGLE_AI_MODE_BROWSER"] = "chromium"
     os.environ["GOOGLE_AI_MODE_ENABLED"] = "true"
-    sys.path.insert(0, str(CQ_ROOT / "src"))
-    from vendor_intel.scraping import google_ai_mode as aim
+    import google_ai_mode as aim  # noqa: PLC0415  (runall/google_ai_mode.py)
 
     jobs = json.loads(Path(args.jobs).read_text(encoding="utf-8"))
     by = {r["key"]: r for r in load_reports()}
@@ -430,7 +435,7 @@ def run(args) -> int:
         procs.append(subprocess.Popen(
             [sys.executable, str(Path(__file__).resolve()), "worker", "--slot", str(args.slot_start + i),
              "--jobs", str(jf), "--out", str(of)],
-            cwd=str(CQ_ROOT), stdout=log, stderr=subprocess.STDOUT,
+            cwd=str(HERE.parent), stdout=log, stderr=subprocess.STDOUT,
             env={**os.environ, "PYTHONIOENCODING": "utf-8"}))
         print(f"browser {i + 1}: slot {args.slot_start + i}, {len(part)} quer(ies) -> log {WORK / f'browser_{i + 1}.log'}",
               flush=True)
@@ -462,8 +467,8 @@ def _lines(p: Path) -> list[str]:
 
 def bad_source_rx() -> re.Pattern[str]:
     """Directories, modelled estimates, employee reviews and research publishers
-    (Coherent-Quadrant/config lists) are not evidence."""
-    cfg = CQ_ROOT / "config"
+    (config/ lists, copied from Coherent-Quadrant) are not evidence."""
+    cfg = CONFIG
     pats = [p for n in ("estimate_sites.txt", "employee_review_sites.txt", "directory_sites.txt")
             for p in _lines(cfg / n)]
     pats += [r"\s*".join(map(re.escape, p.split())) for p in _lines(cfg / "research_publishers.txt") if p.split()]

@@ -11,9 +11,9 @@ All commands assume Windows, run from `C:\Users\aman.kumar\Desktop\CMI`.
 | What | Where / note |
 |---|---|
 | PostgreSQL 18 | `C:\Program Files\PostgreSQL\18\bin`, database `collaterals`, user `postgres` |
-| Python with patchright | The **Coherent-Quadrant** venv: `C:\Users\aman.kumar\Coherent-Quadrant\.venv\Scripts\python.exe`. `run_events.bat` uses it. |
-| Google AI Mode client | Coherent-Quadrant `src/vendor_intel/scraping/google_ai_mode.py` (browser, CAPTCHA solver, block handling). It is imported at run time; `CQ_ROOT` can override its path. |
-| Browser profiles | `Coherent-Quadrant\data\ai_mode_batch_NN`, one per slot. This pipeline uses **slots 81–100**. Never copy another person's profile folders: they hold Google sign-in cookies. |
+| Python with patchright | This repo's `.venv` (`pip install -r requirements.txt`, then `python -m patchright install chromium`). `run_events.bat` falls back to the Coherent-Quadrant venv when there is none. |
+| Google AI Mode client | `runall/google_ai_mode.py`, a copy of Coherent-Quadrant's client (browser, CAPTCHA solver, block handling). The source-filter lists are in `config/`. Coherent-Quadrant itself is optional. |
+| Browser profiles | `AI_MODE_DATA\ai_mode_batch_NN_chromium`, one per slot (default `Coherent-Quadrant\data` when it exists, else this repo's `data\`). This pipeline uses **slots 81–100**. Never copy another person's profile folders: they hold Google sign-in cookies. |
 | Proton VPN + guard | The guard lives in **distributor-intelligence** (`scripts/vpn_guard.py`, `scripts/vpn_switch.py`). See section 7. |
 | Settings | This repo's `.env` (copy `.env.example`), then Coherent-Quadrant's `.env` for any `GOOGLE_AI_MODE_*` not set. See `docs/GOOGLE_AI_MODE_SETUP.md`. `.env` is never committed. |
 | CAPTCHA solver | `extensions/captcha-raptor` (loaded through `GOOGLE_AI_MODE_EXTENSIONS`) |
@@ -250,7 +250,8 @@ Restart the guard only when no PAUSE file exists, and only one guard may run.
 | File | Purpose |
 |---|---|
 | `runall/event_check.py` | Event extraction, searches, verdicts, rewrites, links, reports, coverage, self-test |
-| `runall/run_events.bat` | Runs `event_check.py` with the Coherent-Quadrant venv; after `run` it builds the per-collateral HTML |
+| `runall/google_ai_mode.py`, `config/*.txt` | Google AI Mode client and the source-filter lists (copied from Coherent-Quadrant) |
+| `runall/run_events.bat` | Runs `event_check.py` with this repo's `.venv` (or the Coherent-Quadrant venv); after `run` it builds the per-collateral HTML |
 | `runall/factcheck_collaterals.py` | Shared helpers (text map, sentences, report loading, AI Mode env) and the earlier claim fact-check |
 | `runall/build_collaterals_html.py` + `collaterals_template.html` | Section layout of the three formats; HTML viewers (`--events` for the event pages) |
 | `runall/build_input.py`, `runall/all.sql` | DB export → `Collaterals_Format-*.csv` |

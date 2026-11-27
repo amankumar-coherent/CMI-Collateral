@@ -515,11 +515,10 @@ _OFFLINE = re.compile(r"ERR_INTERNET_DISCONNECTED|ERR_NAME_NOT_RESOLVED|ERR_NETW
 
 def worker(args) -> int:
     fc._load_cq_env()
-    os.environ["GOOGLE_AI_MODE_PROFILE_DIR"] = str(fc.CQ_ROOT / "data" / f"ai_mode_batch_{args.slot:02d}")
+    os.environ["GOOGLE_AI_MODE_PROFILE_DIR"] = str(fc.AI_MODE_DATA / f"ai_mode_batch_{args.slot:02d}")
     os.environ["GOOGLE_AI_MODE_BROWSER"] = "chromium"
     os.environ["GOOGLE_AI_MODE_ENABLED"] = "true"
-    sys.path.insert(0, str(fc.CQ_ROOT / "src"))
-    from vendor_intel.scraping import google_ai_mode as aim
+    import google_ai_mode as aim  # noqa: PLC0415  (runall/google_ai_mode.py)
 
     jobs = json.loads(Path(args.jobs).read_text(encoding="utf-8"))
     out = Path(args.out)
@@ -592,7 +591,7 @@ def dispatch(jobs: list[dict], browsers: int, slot_start: int, stagger: float) -
         log = (WORK / f"browser_{i + 1}.log").open("a", encoding="utf-8")
         procs.append(subprocess.Popen(
             [sys.executable, str(Path(__file__).resolve()), "worker", "--slot", str(slot_start + i),
-             "--jobs", str(jf), "--out", str(of)], cwd=str(fc.CQ_ROOT), stdout=log, stderr=subprocess.STDOUT,
+             "--jobs", str(jf), "--out", str(of)], cwd=str(HERE.parent), stdout=log, stderr=subprocess.STDOUT,
             env={**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONPATH": str(HERE)}))
         print(f"  browser {i + 1} (slot {slot_start + i}): {len(jobs[i::n])} quer(ies)", flush=True)
         if i < n - 1:

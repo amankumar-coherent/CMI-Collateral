@@ -1,0 +1,55 @@
+# Market-research and analyst publishers. They compete with the report owner,
+# so a finished report must never name them (checked by VERIFY in
+# scripts/run_quadrant_pipeline.py). One name per line; matching ignores case
+# and spacing. Add a firm here, never in code.
+Fortune Business Insights
+MarketsandMarkets
+Markets and Markets
+Technavio
+Ken Research
+Mordor Intelligence
+Research and Markets
+6Wresearch
+Allied Market Research
+Frost & Sullivan
+Stratview Research
+Zion Market Research
+SkyQuest
+Data Bridge Market Research
+TechSci Research
+Polaris Market Research
+Spherical Insights
+IMARC Group
+Grand View Research
+Precedence Research
+Future Market Insights
+Market Research Future
+Business Research Insights
+DataHorizzon Research
+Meticulous Research
+Verified Market Research
+Global Market Insights
+Straits Research
+Transparency Market Research
+Persistence Market Research
+Emergen Research
+Expert Market Research
+Astute Analytica
+Credence Research
+Maximize Market Research
+The Business Research Company
+QY Research
+Market Research Intellect
+Wise Guy Reports
+Cognitive Market Research
+Research Nester
+Lucintel
+IndustryARC
+Arizton
+BIS Research
+PitchBook
+Tracxn
+CB Insights
+CBInsights
+Report Prime
+ReportPrime

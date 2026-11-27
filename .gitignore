@@ -8,6 +8,8 @@
 !/extensions/
 !/.env.example
 !/.gitattributes
+!/requirements.txt
+!/config/
 
 !/db/
 /db/*

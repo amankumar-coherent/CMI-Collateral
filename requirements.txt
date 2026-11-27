@@ -1,0 +1,5 @@
+# Python 3.11+ on Windows. Then:  python -m patchright install chromium
+patchright==1.63.0      # stealth-patched Playwright that drives Google AI Mode (runall/google_ai_mode.py)
+python-dotenv==1.2.4    # .env loading in google_ai_mode.py
+pywinauto==0.6.9        # Proton VPN app automation (vpn/*/scripts/vpn_switch.py)
+reportlab>=4            # runall/changes_pdf.py
