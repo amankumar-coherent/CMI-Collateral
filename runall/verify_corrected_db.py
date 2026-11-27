@@ -25,7 +25,11 @@ from pathlib import Path
 csv.field_size_limit(10**9)
 HERE = Path(__file__).resolve().parent
 BIN = Path(r"C:\Program Files\PostgreSQL\18\bin")
-# password: set PGPASSWORD, or put it in %APPDATA%/postgresql/pgpass.conf (never in this file)
+# password: PGPASSWORD in the repo's .env (never committed), the environment, or %APPDATA%/postgresql/pgpass.conf
+for _l in ((HERE.parent / ".env").read_text(encoding="utf-8").splitlines() if (HERE.parent / ".env").is_file() else []):
+    _m = re.match(r"\s*(PG\w+)\s*=\s*(.*?)\s*$", _l)
+    if _m and _m.group(1) not in os.environ:
+        os.environ[_m.group(1)] = _m.group(2).strip("\"'")
 ENV = {**os.environ, "PGCLIENTENCODING": "UTF8",
        "PGHOST": "localhost", "PGUSER": "postgres", "PGDATABASE": "collaterals"}
 TABLES = {"F1": "cmi_reports", "F2": "cmi_reportsummery", "F3": "cmi_report_dynamic"}

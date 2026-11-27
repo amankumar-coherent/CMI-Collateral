@@ -15,8 +15,9 @@ All commands assume Windows, run from `C:\Users\aman.kumar\Desktop\CMI`.
 | Google AI Mode client | Coherent-Quadrant `src/vendor_intel/scraping/google_ai_mode.py` (browser, CAPTCHA solver, block handling). It is imported at run time; `CQ_ROOT` can override its path. |
 | Browser profiles | `Coherent-Quadrant\data\ai_mode_batch_NN`, one per slot. This pipeline uses **slots 81–100**. Never copy another person's profile folders: they hold Google sign-in cookies. |
 | Proton VPN + guard | The guard lives in **distributor-intelligence** (`scripts/vpn_guard.py`, `scripts/vpn_switch.py`). See section 7. |
-| Keys | Read from Coherent-Quadrant's `.env` by `factcheck_collaterals._load_cq_env()`. Never commit them. |
-| DB password | `PGPASSWORD` or `%APPDATA%\postgresql\pgpass.conf`. It is not stored in any script. |
+| Settings | This repo's `.env` (copy `.env.example`), then Coherent-Quadrant's `.env` for any `GOOGLE_AI_MODE_*` not set. See `docs/GOOGLE_AI_MODE_SETUP.md`. `.env` is never committed. |
+| CAPTCHA solver | `extensions/captcha-raptor` (loaded through `GOOGLE_AI_MODE_EXTENSIONS`) |
+| DB password | `PGPASSWORD` in `.env`, the environment, or `%APPDATA%\postgresql\pgpass.conf`. It is not stored in any script. |
 
 ---
 

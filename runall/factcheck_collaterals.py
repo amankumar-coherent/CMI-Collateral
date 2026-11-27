@@ -44,6 +44,20 @@ import urllib.parse
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+
+
+def _dotenv(path: Path, keys: str) -> None:
+    """Set the KEY=value lines of a .env file whose key matches `keys`, unless already set."""
+    if not path.is_file():
+        return
+    for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+        m = re.match(rf"\s*({keys})\s*=\s*(.*?)\s*(?:\s#.*)?$", line)
+        if m and m.group(1) not in os.environ:
+            os.environ[m.group(1)] = m.group(2).strip().strip('"').strip("'")
+
+
+# this repo's own .env first (see .env.example); it is never committed
+_dotenv(HERE.parent / ".env", r"CQ_ROOT|VPN_DIR|GOOGLE_AI_MODE_\w+")
 CQ_ROOT = Path(os.getenv("CQ_ROOT", r"C:\Users\aman.kumar\Coherent-Quadrant"))
 WORK = HERE / "factcheck"
 CORRECTED = HERE / "corrected"
@@ -321,12 +335,9 @@ def todo_claims(r: dict, merged: dict, skip: set[str]) -> list[dict]:
 # ------------------------------------------------------- AI Mode worker ----
 
 def _load_cq_env() -> None:
-    """The AI Mode client reads GOOGLE_AI_MODE_* from the environment; take them
-    from Coherent-Quadrant's .env unless already set here."""
-    for line in (CQ_ROOT / ".env").read_text(encoding="utf-8", errors="replace").splitlines():
-        m = re.match(r"\s*(GOOGLE_AI_MODE_\w+)\s*=\s*(.*?)\s*(?:#.*)?$", line)
-        if m and m.group(1) not in os.environ:
-            os.environ[m.group(1)] = m.group(2).strip().strip('"').strip("'")
+    """The AI Mode client reads GOOGLE_AI_MODE_* (and VPN_DIR) from the environment: this repo's
+    .env wins (loaded at import), anything not set there comes from Coherent-Quadrant's .env."""
+    _dotenv(CQ_ROOT / ".env", r"VPN_DIR|GOOGLE_AI_MODE_\w+")
 
 
 def _prompt_fits(user: str) -> bool:

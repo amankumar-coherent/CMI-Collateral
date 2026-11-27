@@ -27,7 +27,8 @@ csv.field_size_limit(10**9)
 HERE = Path(__file__).resolve().parent
 PSQL = r"C:\Program Files\PostgreSQL\18\bin\psql.exe"
 PGDUMP = r"C:\Program Files\PostgreSQL\18\bin\pg_dump.exe"
-# password: set PGPASSWORD, or put it in %APPDATA%/postgresql/pgpass.conf (never in this file)
+# password: PGPASSWORD in the repo's .env (never committed), the environment, or %APPDATA%/postgresql/pgpass.conf
+fc._dotenv(HERE.parent / ".env", r"PG\w+")
 ENV = {**os.environ, "PGCLIENTENCODING": "UTF8",
        "PGHOST": "localhost", "PGUSER": "postgres", "PGDATABASE": "collaterals"}
 TABLES = {1: ("cmi_reports", "raw_f1.csv"), 2: ("cmi_reportsummery", "raw_f2.csv"),

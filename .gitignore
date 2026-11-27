@@ -5,6 +5,9 @@
 !/README.md
 !/docs/
 !/vpn/
+!/extensions/
+!/.env.example
+!/.gitattributes
 
 !/db/
 /db/*

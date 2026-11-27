@@ -1,0 +1,6 @@
+# binary files must never get line-ending conversion (it corrupts them)
+*.onnx   -text binary
+*.wasm   -text binary
+*.sqlite -text binary
+*.png    -text binary
+*.pdf    -text binary

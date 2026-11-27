@@ -41,13 +41,15 @@ rem 3. check every event (resumable; 20 browsers on slots 81-100)
 runall\run_events.bat run --browsers 20 --slot-start 81
 
 rem 4. corrected database, independent verification, PDF of the changes
-set PGPASSWORD=...
+rem PGPASSWORD is read from .env (copy .env.example)
 python runall\build_corrected_db.py
 python runall\verify_corrected_db.py
 python runall\changes_pdf.py runall\corrected_sql\changes.md runall\corrected_sql\changes.pdf runall\events\event_check.json
 ```
 
 [docs/PIPELINE.md](docs/PIPELINE.md) is the full guide. It covers how events are found, how the Google AI Mode searches are made and batched, the verdict rules, VPN handling, stop and resume, the corrected-database build and verification, and the problems hit along the way with their fixes.
+
+[docs/GOOGLE_AI_MODE_SETUP.md](docs/GOOGLE_AI_MODE_SETUP.md) explains how Google AI Mode is used, where its settings come from (this repo's `.env`, then Coherent-Quadrant's), and the CAPTCHA solver extension in `extensions/captcha-raptor/`. Copy [.env.example](.env.example) to `.env` to configure a PC.
 
 [vpn/README.md](vpn/README.md) covers the Proton VPN guard that switches servers when Google blocks the browsers, including the low-load server choice.
 
@@ -57,4 +59,4 @@ python runall\changes_pdf.py runall\corrected_sql\changes.md runall\corrected_sq
 
 This repository is public, so the report data is kept on the local machine and not committed. That covers the database exports, `Collaterals_Format-*.csv`, `events/` results, `corrected_sql/` (SQL files, `changes.md`, `changes.pdf`), the HTML reports and the logs. The `.gitignore` is a whitelist: only code and docs can be added.
 
-The DB password is never stored in code. Set `PGPASSWORD`, or put it in `%APPDATA%\postgresql\pgpass.conf`.
+The DB password is never stored in code. Put `PGPASSWORD` in your local `.env`, or put it in `%APPDATA%\postgresql\pgpass.conf`.
