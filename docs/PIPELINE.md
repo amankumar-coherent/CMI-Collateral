@@ -197,6 +197,8 @@ It needs `reportlab`, and it uses Arial with Arial Unicode as fallback, so ₹ a
 
 Google blocks a machine that sends many searches. The workers log every block (sign-in, verify, CAPTCHA, no answer) to `distributor-intelligence\data\vpn\blocks.log`.
 
+The guard scripts are copied in [`vpn/`](../vpn/README.md): the Coherent-Quadrant version and the distributor-intelligence version that ran this pipeline.
+
 **One guard for the whole PC** is `distributor-intelligence\scripts\vpn_guard.py`, launched with:
 
 ```

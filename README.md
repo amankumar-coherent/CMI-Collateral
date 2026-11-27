@@ -49,6 +49,8 @@ python runall\changes_pdf.py runall\corrected_sql\changes.md runall\corrected_sq
 
 [docs/PIPELINE.md](docs/PIPELINE.md) is the full guide. It covers how events are found, how the Google AI Mode searches are made and batched, the verdict rules, VPN handling, stop and resume, the corrected-database build and verification, and the problems hit along the way with their fixes.
 
+[vpn/README.md](vpn/README.md) covers the Proton VPN guard that switches servers when Google blocks the browsers, including the low-load server choice.
+
 [docs/GOOGLE_AI_MODE_AND_FACTCHECK.md](docs/GOOGLE_AI_MODE_AND_FACTCHECK.md) explains the browser client, CAPTCHA handling and the earlier claim fact-check.
 
 ## What is not in this repository
