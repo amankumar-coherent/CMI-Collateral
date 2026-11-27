@@ -1,0 +1,23 @@
+# Whitelist: only code and docs are published. Report data (raw exports, CSVs, results,
+# corrected SQL, changes.md/pdf, HTML reports, logs) stays on the local machine.
+/*
+!/.gitignore
+!/README.md
+!/docs/
+
+!/db/
+/db/*
+!/db/load_db.bat
+!/db/prepare_sql.py
+!/db/prepare_tables.py
+
+!/runall/
+/runall/*
+!/runall/*.py
+!/runall/*.bat
+!/runall/all.sql
+!/runall/collaterals_template.html
+
+__pycache__/
+*.pyc
+.env
